@@ -6,13 +6,20 @@ import { playBlob } from './recorder.js';
 const DB = 'policeEnglish.sounds';
 const STORE = 'sounds';
 
+// One shared connection. If IndexedDB never answers (seen in some WebKit
+// builds) we give up after 1.5s so a lesson never freezes on a letter sound.
+const TIMEOUT_MS = 1500;
+let dbPromise = null;
 function open() {
-  return new Promise((resolve, reject) => {
+  dbPromise ||= new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('IndexedDB timeout')), TIMEOUT_MS);
     const req = indexedDB.open(DB, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onsuccess = () => { clearTimeout(timer); resolve(req.result); };
+    req.onerror = () => { clearTimeout(timer); reject(req.error); };
   });
+  dbPromise.catch(() => { dbPromise = null; });
+  return dbPromise;
 }
 
 // Runs one request; resolves with the request's result (undefined when nothing found).

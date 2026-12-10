@@ -119,35 +119,47 @@ export function speakingMoment(container, { modelPlay, target = null, alternates
     container.append(box);
 
     let busy = false;
-    model.addEventListener('click', () => !busy && modelPlay());
-    ok.addEventListener('click', () => { stopSpeaking(); box.remove(); resolve(); });
+    let closed = false; // after 👍 nothing from this moment may play over the next screen
+    const live = fn => (...a) => (closed ? undefined : fn(...a));
+    const playModel = live(modelPlay);
+    model.addEventListener('click', () => !busy && playModel());
+    ok.addEventListener('click', () => { closed = true; stopSpeaking(); box.remove(); resolve(); });
 
     mic.addEventListener('click', async () => {
-      if (busy) return;
+      if (busy || closed) return;
       busy = true;
       mic.classList.add('recording');
       status.textContent = 'Говори! 🎙️';
-      let recording = null;
-      try { recording = await startRecording(); } catch { recording = null; }
-      const heard = target && canListen() ? listen({ timeoutMs: 4000 }) : wait(2500).then(() => []);
-      const transcripts = await heard;
-      const blob = recording ? await recording.stop() : null;
-      mic.classList.remove('recording');
-      const good = target && matches(transcripts, target, alternates);
-      status.textContent = good ? `${praise()} Я тебя понял! ⭐` : (recording ? 'Послушаем, как ты сказал:' : 'Молодец! 👏');
-      if (good) { sfx('ding'); celebrate(mic); }
-      if (blob) {
-        await playBlob(blob);
-        await wait(300);
-        status.textContent = 'А теперь пример:';
-        await modelPlay();
-        status.textContent = good ? '⭐ Здорово!' : 'Хочешь ещё раз? Или жми 👍';
+      try {
+        let recording = null;
+        try { recording = await startRecording(); } catch { recording = null; }
+        const timeoutMs = target && target.includes(' ') ? 6500 : 4000;
+        const heard = target && canListen() ? listen({ timeoutMs }) : wait(2500).then(() => []);
+        const transcripts = await heard;
+        const blob = recording ? await recording.stop() : null;
+        mic.classList.remove('recording');
+        if (closed) return;
+        const good = target && matches(transcripts, target, alternates);
+        status.textContent = good ? `${praise()} Я тебя понял! ⭐` : (recording ? 'Послушаем, как ты сказал:' : 'Молодец! 👏');
+        if (good) { sfx('ding'); celebrate(mic); }
+        if (blob) {
+          await playBlob(blob);
+          if (closed) return;
+          await wait(300);
+          if (closed) return;
+          status.textContent = 'А теперь пример:';
+          await playModel();
+          if (closed) return;
+          status.textContent = good ? '⭐ Здорово!' : 'Хочешь ещё раз? Или жми 👍';
+        }
+        ok.classList.add('pulse');
+      } finally {
+        mic.classList.remove('recording');
+        busy = false;
       }
-      ok.classList.add('pulse');
-      busy = false;
     });
 
-    speak('Послушай и повтори!', 'ru').then(modelPlay);
+    speak('Послушай и повтори!', 'ru').then(playModel);
   });
 }
 

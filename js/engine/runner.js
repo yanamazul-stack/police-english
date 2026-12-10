@@ -50,7 +50,9 @@ export function runEpisode(app, episode, ctxBase) {
   });
 
   const update = fn => ctxBase.setProfile(fn(ctxBase.getProfile()));
-  const reviewItems = reviewQueue(ctxBase.getProfile(), 6);
+  // Never quiz this episode's own items in its warm-up (they may not be taught yet,
+  // e.g. after the child left the episode with ✕ and started it again).
+  const reviewItems = reviewQueue(ctxBase.getProfile(), 6, episodeItems(episode));
   update(p => introduce(p, episodeItems(episode), new Date()));
 
   const ctx = {

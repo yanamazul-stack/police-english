@@ -35,9 +35,9 @@ export function itemStatus(profile, itemId) {
 
 const RANK = { weak: 0, learning: 1, mastered: 2 };
 
-export function reviewQueue(profile, n) {
+export function reviewQueue(profile, n, exclude = []) {
   return Object.keys(profile.items)
-    .filter(id => profile.items[id].introduced)
+    .filter(id => profile.items[id].introduced && !exclude.includes(id))
     .sort((a, b) =>
       RANK[itemStatus(profile, a)] - RANK[itemStatus(profile, b)] ||
       String(profile.items[a].seen).localeCompare(String(profile.items[b].seen)) ||

@@ -99,3 +99,10 @@ test('functions never mutate their input', () => {
     setOverride(p, 'c1e2');
   });
 });
+
+test('reviewQueue can exclude the current episode items (re-run after exiting mid-episode)', () => {
+  let p = freshProfile();
+  p = recordAnswer(p, 'L:s', true, D(8));
+  p = introduce(p, ['L:p', 'L:i'], D(9)); // episode 2 started, then the child pressed ✕
+  assert.deepEqual(reviewQueue(p, 6, ['L:p', 'L:i']), ['L:s']);
+});
