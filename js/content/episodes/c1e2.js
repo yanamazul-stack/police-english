@@ -1,0 +1,43 @@
+export default {
+  id: 'c1e2',
+  titleRu: 'Погоня',
+  titleEn: 'The Chase',
+  newLetters: ['p', 'i'],
+  readWords: ['tap', 'pat', 'sit', 'sip', 'tip', 'pit'],
+  readPics: { tap: 'waterTap', sit: 'sit', sip: 'sip' },
+  words: [
+    { en: 'one', ru: 'один', pic: 'n1' },
+    { en: 'two', ru: 'два', pic: 'n2' },
+    { en: 'three', ru: 'три', pic: 'n3' },
+    { en: 'run', ru: 'беги', pic: 'run' },
+    { en: 'look', ru: 'смотри', pic: 'look' },
+  ],
+  phrase: {
+    en: 'Stop! Police!',
+    ru: 'Стой! Полиция!',
+    answerTo: { who: 'roach', en: 'Ha-ha! Bye-bye!' },
+  },
+  parentTipRu: 'Поиграйте в «полицейского»: вы говорите «Run!», «Stop!», «Look!» — ребёнок выполняет. Потом поменяйтесь ролями.',
+  steps: [
+    { type: 'story', scene: 'city', lines: [
+      { who: 'bug', lang: 'ru', text: 'Офицер {name}, следы шин ведут через весь город!' },
+      { who: 'roach', lang: 'en', text: 'Run, run, run!' },
+      { who: 'bug', lang: 'ru', text: 'Это Таракан! Он убегает! Включаем сирену!' },
+      { who: 'bug', lang: 'ru', text: 'Look! Смотри! Он бросил две буквы!' },
+    ] },
+    { type: 'review' },
+    { type: 'letterIntro', letter: 'p' },
+    { type: 'letterIntro', letter: 'i' },
+    { type: 'catchSound', letters: ['s', 'a', 't', 'p', 'i'], rounds: 6 },
+    { type: 'blend', words: ['tap', 'pat', 'sit', 'sip', 'tip', 'pit'] },
+    { type: 'words' },
+    { type: 'phrase' },
+    { type: 'finale',
+      badge: { id: 'badge-chase', titleRu: 'Мастер погони', pic: 'siren' },
+      teaser: [
+        { who: 'bug', lang: 'ru', text: 'Ура! Буквы P и I спасены!' },
+        { who: 'bug', lang: 'ru', text: 'Таракан спрятался... Следы ведут в сад жуков.' },
+        { who: 'mosquito', lang: 'en', text: 'Bzzz! Nobody will find us!' },
+      ] },
+  ],
+};

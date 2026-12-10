@@ -1,0 +1,43 @@
+export default {
+  id: 'c1e3',
+  titleRu: 'Тайное логово',
+  titleEn: 'The Hideout',
+  newLetters: ['n'],
+  readWords: ['nap', 'pin', 'tin', 'pan', 'ant', 'snap'],
+  readPics: { nap: 'nap', pin: 'pin', tin: 'tin', pan: 'pan', ant: 'ant' },
+  words: [
+    { en: 'bug', ru: 'жук', pic: 'bug' },
+    { en: 'ant', ru: 'муравей', pic: 'ant' },
+    { en: 'dinosaur', ru: 'динозавр', pic: 'dino' },
+    { en: 'big', ru: 'большой', pic: 'big' },
+    { en: 'small', ru: 'маленький', pic: 'small' },
+  ],
+  phrase: {
+    en: 'Look! A bug!',
+    ru: 'Смотри! Жук!',
+    answerTo: { who: 'bug', en: 'What can you see?' },
+  },
+  parentTipRu: 'На прогулке или дома ищите «a bug», «an ant» и говорите «Look! A bug!». Спросите: «Big or small?»',
+  steps: [
+    { type: 'story', scene: 'garden', lines: [
+      { who: 'bug', lang: 'ru', text: 'Тсс... Мы в саду жуков. Здесь логово банды.' },
+      { who: 'mosquito', lang: 'en', text: 'Bzzz... I am small, you can\'t see me!' },
+      { who: 'bug', lang: 'ru', text: 'Комар спит на листике. Он охраняет букву!' },
+      { who: 'bug', lang: 'ru', text: 'Тихо подъезжаем на машине... ннн...' },
+    ] },
+    { type: 'review' },
+    { type: 'letterIntro', letter: 'n' },
+    { type: 'catchSound', letters: ['s', 'a', 't', 'p', 'i', 'n'], rounds: 6 },
+    { type: 'blend', words: ['nap', 'pin', 'tin', 'pan', 'ant', 'snap'] },
+    { type: 'words' },
+    { type: 'phrase' },
+    { type: 'finale',
+      badge: { id: 'badge-detective', titleRu: 'Детектив', pic: 'magnifier' },
+      teaser: [
+        { who: 'bug', lang: 'ru', text: 'Буква N у нас! Ты настоящий детектив, {name}!' },
+        { who: 'bug', lang: 'ru', text: 'Стой... Земля трясётся... Что это за огромная тень?!' },
+        { who: 'giga', lang: 'en', text: 'Who is in MY garden?!' },
+        { who: 'bug', lang: 'ru', text: 'Это Гига! Продолжение следует...' },
+      ] },
+  ],
+};
