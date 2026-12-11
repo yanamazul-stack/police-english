@@ -10,6 +10,15 @@ export function pickVoice(voices, lang) {
     voices.find(v => norm(v.lang).startsWith('en')) || null;
 }
 
+/** Pure: remove characters voices read aloud by name (quote marks, emoji). */
+export function speakable(text) {
+  return String(text)
+    .replace(/[«»"“”„]/g, '')
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 let voicesReady = null;
 function loadVoices() {
   const synth = globalThis.speechSynthesis;
@@ -33,6 +42,7 @@ export function stopSpeaking() {
 /** Speak text; resolves when finished (or after a safety timeout). Never rejects. */
 export async function speak(text, lang, { rate = 0.9, pitch = 1 } = {}) {
   const synth = globalThis.speechSynthesis;
+  text = speakable(text || '');
   if (!synth || !text) return;
   const voices = await loadVoices();
   synth.cancel();
